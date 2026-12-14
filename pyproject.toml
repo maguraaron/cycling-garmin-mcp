@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cycling-garmin-mcp"
+version = "0.1.0"
+description = "Privacy-first local Garmin Connect Personal API MCP server for cycling physiology analytics and dynamic training plans"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "garmin-connect-personal-api-python>=0.1.0",
+    "mcp>=1.6.0",
+    "fitdecode>=0.10.0",
+    "numpy>=2.0.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "PyYAML>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.6.0",
+    "pyright>=1.1.380",
+]
+
+[project.scripts]
+cycling-mcp = "cycling_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cycling_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"

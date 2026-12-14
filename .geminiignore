@@ -1,0 +1,11 @@
+# Hide secret keys and local runtime data from AI IDE indexers
+.env
+.env.*
+*.env.local
+data/
+*.db
+*.db-wal
+*.db-shm
+*.fit
+*.fit.gz
+*bearer_token*

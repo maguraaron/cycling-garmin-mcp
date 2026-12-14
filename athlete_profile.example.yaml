@@ -1,0 +1,49 @@
+athlete:
+  biological_sex: "male"            # Banister TRIMP coefficients ('male': a=0.64, b=1.92 | 'female': a=0.86, b=1.67)
+  profile_type: "road_gravel_endurance"
+  default_weight_kg: 70.0
+  history_start_date: "2024-01-01"
+
+# Effective-dated threshold history (each activity uses the latest snapshot <= activity date)
+threshold_history:
+  - effective_from: "2024-01-01"
+    weight_kg: 70.0
+    ftp_outdoor_w: 250
+    ftp_indoor_w: 250
+    lthr_bpm: 170
+    max_hr_bpm: 190
+    resting_hr_default_bpm: 52
+
+zones:
+  # Coggan 7-zone power model (% of effective FTP)
+  power_pct_ftp:
+    Z1: [0, 55]
+    Z2: [56, 75]
+    Z3: [76, 90]
+    Z4: [91, 105]
+    Z5: [106, 120]
+    Z6: [121, 150]
+    Z7: [151, 999]
+
+  # Friel 5-zone cycling heart rate model (% of LTHR)
+  hr_pct_lthr:
+    Z1: [0, 81]
+    Z2: [82, 89]
+    Z3: [90, 93]
+    Z4: [94, 99]
+    Z5: [100, 120]
+
+# Deterministic Garmin 'commuting' sport profile isolation
+commute_handling:
+  detect_from_garmin_commute_type: true
+  conservative_tss_per_hour: 28.0
+
+# Cross-training systemic PMC load multipliers
+cross_training_load_multipliers:
+  cycling: 1.00
+  running: 1.10
+  hiking: 0.90
+  xc_skiing: 1.00
+  alpine_skiing: 0.55
+  strength: 0.60
+  other: 0.70
